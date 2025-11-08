@@ -1,0 +1,592 @@
+/* --- 1. CONFIGURAÇÕES GLOBAIS E VARIÁVEIS (Tema) --- */
+
+:root {
+    /* Cores (Modo Claro - Padrão) */
+    --c-fundo: #DBD0BD;        /* Bege */
+    --c-sidebar: #32533C;   /* Verde Escuro */
+    --c-acento: #E16118;     /* Laranja */
+    --c-texto-principal: #32533C;  /* Verde Escuro */
+    --c-texto-sidebar: #E16118;     /* Laranja (Usado apenas para hover/ativo) */
+    --c-texto-claro: #ffffff;
+    --c-texto-sidebar-inativo: #DBD0BD; /* Cor Bege para links inativos */
+
+
+
+    /* ... outras cores ... */
+
+    /* Fontes */
+    --f-titulo-hero: 'Bungee Shade', cursive;  /* Usada no "OLÁ" */
+    --f-corpo: 'Big Shoulders Text'; /* Usada no resto */
+}
+
+/* Cores (Modo Escuro) */
+html[data-theme="dark"] {
+    --c-fundo: #2c4734;       
+    --c-sidebar: #E16118;    
+    --c-acento: #DBD0BD;     
+    --c-texto-principal: #DBD0BD; 
+    --c-texto-sidebar: #32533C;  
+    --c-texto-claro: #2c4734;
+    --c-texto-sidebar-inativo: #32533C; /* Verde escuro no modo escuro */
+}
+
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--f-corpo);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--c-fundo);
+    color: var(--c-texto-principal);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden; 
+}
+
+section {
+    padding: 6rem 4rem;
+    min-height: 80vh;
+    position: relative;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+}
+.laranja{
+  width: 60%;
+  height: 30%;
+  color: #E16118;
+}
+
+/* --- 2. SEÇÃO INÍCIO (HERO) --- */
+
+/* --- 2. SEÇÃO INÍCIO (HERO) --- */
+
+#inicio {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--c-fundo); 
+    padding: 2rem;
+    position: relative; /* <-- ADICIONE ISSO */
+    overflow: hidden; /* <-- ADICIONE ISSO (previne scroll horizontal) */
+}
+/* Retângulos laterais decorativos */
+#inicio::before,
+#inicio::after {
+    content: '';
+    position: absolute;
+    top: 50%; /* Centraliza verticalmente */
+    transform: translateY(-50%);
+    width: 50px; /* Largura dos retângulos */
+    height: 60vh; /* Altura (70% da altura da tela) */
+    background-color: var(--c-acento); /* Cor laranja (ou bege no modo escuro) */
+    z-index: 0; /* Coloca atrás do conteúdo */
+    transition: background-color 0.3s ease;
+}
+
+#inicio::before {
+    left: 0; /* Retângulo da esquerda */
+}
+
+#inicio::after {
+    right: 0; /* Retângulo da direita */
+}
+
+#inicio .top-nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 2rem;
+    padding: 1rem 2rem;
+    position: relative; /* <-- ADICIONE ISSO */
+    z-index: 1; /* <-- ADICIONE ISSO */
+}
+
+#inicio .top-nav a {
+    font-family: var(--f-corpo);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    color: var(--c-texto-principal);
+    transition: color 0.2s;
+}
+
+#inicio .top-nav a:hover {
+    color: var(--c-acento);
+}
+
+.inicio-conteudo {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-around;
+    gap: 2rem;
+    padding: 0 4rem;
+    position: relative; /* <-- ADICIONE ISSO */
+    z-index: 1; /* <-- ADICIONE ISSO */
+}
+
+.inicio-texto {
+    flex-basis: 50%;
+}
+
+.inicio-texto h1 {
+    font-family: var(--f-titulo-hero);
+    font-size: 8rem;
+    color: var(--c-texto-principal);
+    line-height: 1;
+}
+
+.inicio-texto h2 {
+    font-family: var(--f-corpo);
+    font-size: 2.5rem;
+    margin-top: 1rem;
+    color: var(--c-texto-principal);
+}
+
+.inicio-texto p {
+    font-family: var(--f-corpo);
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--c-texto-principal);
+    margin: 0.5rem 0 2rem 0;
+}
+
+/* CORREÇÃO: Estilo para "fullstack" */
+.highlight {
+    color: var(--c-acento);
+    font-weight: 700;
+}
+
+html[data-theme="dark"] .highlight {
+    color: var(--c-acento); /* Mantém laranja ou muda para bege? Laranja. */
+}
+
+
+.btn-curriculo {
+    display: inline-block;
+    background-color: var(--c-sidebar);
+    color: var(--c-texto-claro);
+    font-family: var(--f-corpo);
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    transition: transform 0.2s ease, background-color 0.3s;
+}
+
+html[data-theme="dark"] .btn-curriculo {
+    background-color: var(--c-acento); 
+    color: var(--c-sidebar); 
+}
+
+.btn-curriculo:hover {
+    transform: scale(1.05);
+}
+
+.inicio-imagem {
+    flex-basis: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.inicio-imagem-wrapper {
+    max-width: 450px; 
+    width: 100%;
+    border: 3px solid var(--c-acento); 
+    border-radius: 50%;
+    padding: 10px; 
+    transition: border-color 0.3s ease;
+}
+
+.inicio-imagem-wrapper img {
+    display: block; 
+    width: 100%;
+    aspect-ratio: 1 / 1; 
+    border-radius: 50%;
+    border: 15px solid var(--c-acento); 
+    object-fit: cover; 
+    transition: border-color 0.3s ease;
+}
+
+html[data-theme="dark"] .inicio-imagem-wrapper,
+html[data-theme="dark"] .inicio-imagem-wrapper img {
+    border-color: var(--c-acento); 
+}
+
+
+/* --- 3. LAYOUT PRINCIPAL (Sidebar + Conteúdo) --- */
+
+.layout-principal {
+    display: grid;
+    grid-template-columns: 240px 1fr; 
+}
+
+/* --- 4. SIDEBAR --- */
+
+.sidebar {
+    background-color: var(--c-sidebar);
+    color: var(--c-texto-sidebar-inativo); /* Cor base dos links */
+    padding: 2rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sidebar-perfil {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.sidebar-perfil img {
+    width: 120px;
+    height: 120px; 
+    border-radius: 50%;
+    border: 5px solid var(--c-acento); 
+    object-fit: cover; 
+    margin-bottom: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+html[data-theme="dark"] .sidebar-perfil img {
+    border-color: var(--c-acento); 
+}
+
+.sidebar-nav ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar-nav li {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* CORREÇÃO: Cor dos links da sidebar */
+.sidebar-nav a {
+    font-family: var(--f-corpo);
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: var(--c-texto-sidebar-inativo); /* Bege no modo claro, Verde no modo escuro */
+    transition: color 0.2s, letter-spacing 0.2s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active { /* Link ativo fica laranja */
+    color: var(--c-texto-sidebar); /* Laranja no modo claro, Bege no modo escuro */
+    letter-spacing: 2px;
+}
+
+/* Ajuste das cores dos links no modo escuro */
+html[data-theme="dark"] .sidebar-nav a {
+    color: var(--c-texto-sidebar-inativo);
+}
+
+html[data-theme="dark"] .sidebar-nav a:hover,
+html[data-theme="dark"] .sidebar-nav a.active {
+    color: var(--c-acento); /* Bege */
+}
+
+
+.theme-toggler {
+    margin-top: auto; 
+    background: none;
+    border: 2px solid var(--c-texto-sidebar-inativo);
+    color: var(--c-texto-sidebar-inativo);
+    padding: 0.5rem 1rem;
+    font-family: var(--f-corpo);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: all 0.3s;
+}
+
+.theme-toggler:hover {
+    background-color: var(--c-texto-sidebar-inativo);
+    color: var(--c-sidebar);
+}
+
+html[data-theme="dark"] .theme-toggler {
+    border-color: var(--c-texto-sidebar);
+    color: var(--c-texto-sidebar);
+}
+
+html[data-theme="dark"] .theme-toggler:hover {
+     background-color: var(--c-texto-sidebar);
+     color: var(--c-sidebar);
+}
+
+
+/* --- 5. CONTEÚDO PRINCIPAL --- */
+
+.conteudo-principal {
+    background-color: var(--c-fundo);
+}
+
+/* CORREÇÃO: Títulos de seção com -> */
+.titulo-secao {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+   
+    font-family: var(--f-titulo-hero); /* Aplica 'Bungee' */
+    /* ... */
+    font-size: 3rem;
+    color: var(--c-texto-principal); /* Verde por padrão */
+    margin-bottom: 3rem;
+}
+
+.titulo-secao .arrow {
+    font-family: var(--f-corpo);
+    font-weight: 700;
+    font-size: 3rem; /* Mesmo tamanho da fonte do título */
+    color: var(--c-texto-principal); /* Verde por padrão */
+}
+
+/* CORREÇÃO: Regra especial para "SOBRE MIM" ser laranja */
+#sobre .titulo-secao {
+    color: var(--c-acento); /* Muda a cor, mas mantém a fonte 'Bungee' */
+}
+#sobre .titulo-secao .arrow {
+    color: var(--c-texto-principal); /* Mantém a seta verde */
+}
+
+html[data-theme="dark"] #sobre .titulo-secao {
+     color: var(--c-acento); /* Bege (cor de acento do modo escuro) */
+}
+html[data-theme="dark"] #sobre .titulo-secao .arrow {
+    color: var(--c-texto-principal); /* Bege (cor de texto do modo escuro) */
+}
+
+
+/* Onda (usada em #sobre e #contato) */
+.fundo-onda {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%2332533C" fill-opacity="0.1" d="M0,192L48,170.7C96,149,192,107,288,117.3C384,128,480,192,576,229.3C672,267,768,277,864,261.3C960,245,1056,203,1152,186.7C1248,171,1344,181,1392,186.7L1440,192L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>');
+    background-repeat: no-repeat;
+    background-position: top right;
+    background-size: contain;
+}
+
+html[data-theme="dark"] .fundo-onda {
+     background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23DBD0BD" fill-opacity="0.1" d="M0,192L48,170.7C96,149,192,107,288,117.3C384,128,480,192,576,229.3C672,267,768,277,864,261.3C960,245,1056,203,1152,186.7C1248,171,1344,181,1392,186.7L1440,192L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>');
+}
+
+/* --- 6. SEÇÕES ESPECÍFICAS --- */
+
+/* Sobre */
+#sobre p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    max-width: 80ch; 
+}
+
+/* Resumo */
+#resumo .resumo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+}
+
+#resumo h3 {
+    font-family: var(--f-titulo-hero);
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+#resumo h3 .linha-sub {
+    height: 3px;
+    width: 40px;
+    background-color: var(--c-acento);
+}
+
+html[data-theme="dark"] #resumo h3 .linha-sub {
+    background-color: var(--c-acento);
+}
+
+#resumo h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* CORREÇÃO: Estilo da tag "2024-2026" */
+.pill {
+    display: inline-block;
+    background-color: var(--c-sidebar);
+    color: var(--c-fundo);
+    padding: 0.2rem 0.8rem;
+    border-radius: 10px;
+    font-family: var(--f-corpo);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+html[data-theme="dark"] .pill {
+    background-color: var(--c-acento);
+    color: var(--c-sidebar);
+}
+
+
+#resumo p {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.hard-skills-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    font-size: 3rem; 
+}
+
+.hard-skills-icons i {
+    transition: transform 0.2s;
+}
+
+.hard-skills-icons i:hover {
+    transform: scale(1.2);
+    color: var(--c-acento);
+}
+
+/* Projetos */
+.projetos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.projeto-card {
+    background-color: var(--c-sidebar);
+    border: 4px solid var(--c-sidebar);
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.projeto-card:hover {
+    transform: scale(1.03);
+}
+
+html[data-theme="dark"] .projeto-card {
+    background-color: var(--c-fundo);
+    border-color: var(--c-acento);
+}
+
+.projeto-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Contato */
+.form-contato {
+    max-width: 700px;
+}
+
+.form-contato input,
+.form-contato textarea {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: var(--c-texto-claro);
+    border: 2px solid var(--c-texto-principal);
+    border-radius: 5px;
+    font-family: var(--f-corpo);
+    font-size: 1.1rem;
+    color: var(--c-texto-principal);
+}
+
+.form-contato input::placeholder,
+.form-contato textarea::placeholder {
+    color: var(--c-texto-principal);
+    opacity: 0.7;
+}
+
+html[data-theme="dark"] .form-contato input,
+html[data-theme="dark"] .form-contato textarea {
+    background-color: var(--c-fundo);
+    border-color: var(--c-texto-principal);
+    color: var(--c-texto-principal);
+}
+
+html[data-theme="dark"] .form-contato input::placeholder,
+html[data-theme="dark"] .form-contato textarea::placeholder {
+    color: var(--c-texto-principal);
+}
+
+.btn-enviar {
+    background-color: var(--c-sidebar);
+    color: var(--c-texto-claro);
+    font-family: var(--f-corpo);
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-enviar:hover {
+    transform: scale(1.05);
+}
+
+html[data-theme="dark"] .btn-enviar {
+    background-color: var(--c-acento);
+    color: var(--c-sidebar);
+}
+
+.social-links {
+    text-align: center;
+    margin-top: 4rem;
+}
+
+.social-links a {
+    font-size: 2.5rem;
+    color: var(--c-texto-principal);
+    margin: 0 1.5rem;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.social-links a:hover {
+    color: var(--c-acento);
+    transform: scale(1.2);
+}
+
+
+/* --- 7. ANIMAÇÃO DE SCROLL --- */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal > * {
+    transition-delay: 0.2s;
+}
+.projeto-link {
+    text-decoration: none;
+    color: inherit; /* Herda a cor do texto padrão */
+}
